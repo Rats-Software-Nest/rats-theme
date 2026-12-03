@@ -1,0 +1,84 @@
+# rats — Rust App TUI
+# Tema oficial aprovado em 2026-12-03.
+# Os valores em [palette] são as 26 cores oficiais; os demais campos
+# referenciam seus nomes. O esquema TOML é uma proposta de implementação.
+[theme]
+id = "rats-original"
+name = "rats Original"
+version = "0.2"
+status = "official"
+default = true
+appearance = "dark"
+font = "Monaspice Xe Nerd Font Mono"
+
+[palette]
+# Identidade visual
+charcoal = "#28211C"
+cream = "#EBDBB2"
+olive = "#98971A"
+mustard = "#D79921"
+rust = "#CC4D22"
+# Interface
+surface = "#342B25"
+overlay = "#40342C"
+selection = "#524338"
+border = "#766354"
+muted = "#A79A89"
+# Sintaxe
+coral = "#F08B82"
+sage = "#B8C96A"
+honey = "#F6D58A"
+sky = "#8CB8E8"
+orchid = "#D6A1DC"
+mint = "#86C9C2"
+rose = "#F4B4CC"
+peach = "#F4AD85"
+lavender = "#C4B5EC"
+ivory = "#FFF2D6"
+# Alta luminosidade
+bright_coral = "#FFAAA0"
+bright_sage = "#D8E89A"
+bright_honey = "#FFE6A6"
+bright_sky = "#B4D5FA"
+bright_orchid = "#EBC0F0"
+bright_mint = "#B3E8DF"
+
+[ui]
+background = "charcoal"
+foreground = "cream"
+surface = "surface"
+overlay = "overlay"
+selection = "selection"
+border = "border"
+muted = "muted"
+primary_action = "olive"
+focus = "mustard"
+cursor = "mustard"
+brand_accent = "rust"
+success = "sage"
+warning = "honey"
+error = "coral"
+info = "sky"
+
+# Mapeamento de sintaxe aprovado: Rust Gold.
+[syntax]
+variable = "cream"
+parameter = "cream"
+operator = "cream"
+punctuation = "cream"
+keyword = "coral"
+string = "sage"
+number = "peach"
+type = "honey"
+function = "bright_honey"
+macro = "mustard"
+module = "peach"
+comment = "muted"
+
+# As seis famílias externas continuam obrigatórias.
+[ecosystem]
+builtin_themes = ["rats-original", "dracula", "gruvbox", "everforest", "catppuccin", "nightfox", "material"]
+# As variantes das famílias externas ainda não foram definidas.
+# Rust deve ser reservado preferencialmente a elementos gráficos, não a texto pequeno.
+# No terminal, a fonte depende do emulador; na janela wgpu, da aplicação.
+# Mapeamento ANSI de 16 cores e integração com backends ainda não definidos.
