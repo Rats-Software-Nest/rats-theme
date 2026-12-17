@@ -1,0 +1,23 @@
+name: Piloto workflows rats
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [feat/validacao-workflows]
+permissions:
+  contents: read
+jobs:
+  ci:
+    uses: Rats-Software-Nest/.github/.github/workflows/ci.yml@feat/workflows-compartilhados
+    with:
+      package: rats-theme
+      toolchain: '1.92'
+  ensaio:
+    needs: ci
+    uses: Rats-Software-Nest/.github/.github/workflows/release.yml@feat/workflows-compartilhados
+    permissions:
+      contents: write
+    with:
+      package: rats-theme
+      toolchain: '1.92'
+      dry_run: true
