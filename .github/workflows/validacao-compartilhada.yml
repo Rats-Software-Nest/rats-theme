@@ -8,13 +8,13 @@ permissions:
   contents: read
 jobs:
   ci:
-    uses: Rats-Software-Nest/.github/.github/workflows/ci.yml@3e8130e5a06ae99aa51786cdb600daf1ddc6a62c
+    uses: Rats-Software-Nest/.github/.github/workflows/ci.yml@4c4ffd4c9877743e0f388974238cd506c18c8210
     with:
       package: rats-theme
       toolchain: '1.92'
   ensaio:
     needs: ci
-    uses: Rats-Software-Nest/.github/.github/workflows/release.yml@3e8130e5a06ae99aa51786cdb600daf1ddc6a62c
+    uses: Rats-Software-Nest/.github/.github/workflows/release.yml@4c4ffd4c9877743e0f388974238cd506c18c8210
     permissions:
       contents: write
     with:
