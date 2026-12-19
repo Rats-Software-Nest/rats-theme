@@ -1,0 +1,107 @@
+# rats Original v1. Contrato de 60 papéis aprovado em 2026-12-17.
+# Os aliases ligam as consultas existentes aos papéis oficiais.
+
+[roles.base]
+fundo = "#28211C"
+superficie = "#322A24"
+superficie2 = "#3C322A"
+linha = "#50443A"
+selecao = "#50443A"
+trilho = "#50443A"
+escuro = "#1D1814"
+texto = "#EBDBB2"
+apagado = "#928374"
+brilho = "#FBF1C7"
+
+[roles.semantica]
+acento = "#D79921"
+sucesso = "#B8BB26"
+erro = "#FB4934"
+aviso = "#FE8019"
+informacao = "#83A598"
+andamento = "#FABD2F"
+mais = "#B8BB26"
+menos = "#FB4934"
+
+[roles.markdown]
+titulo = "#D79921"
+negrito_italico = "#D3869B"
+link = "#83A598"
+citacao = "#A89984"
+marcador = "#98971A"
+codigo_inline = "#8EC07C"
+divisor = "#665C54"
+
+[roles.sintaxe]
+palavra_chave = "#FB4934"
+string = "#B8BB26"
+numero = "#D3869B"
+tipo = "#FABD2F"
+comentario = "#928374"
+funcao = "#8EC07C"
+variavel = "#EBDBB2"
+operador = "#FE8019"
+constante = "#D3869B"
+pontuacao = "#A89984"
+
+[roles.matizes]
+vermelho = "#CC241D"
+laranja = "#CC4D22"
+amarelo = "#D79921"
+verde = "#98971A"
+azul = "#458588"
+ciano = "#689D6A"
+rosa = "#D3869B"
+roxo = "#B16286"
+cinza = "#A89984"
+
+[roles.interacao]
+foco = "#D79921"
+hover = "#3C322A"
+ativo = "#50443A"
+cursor = "#D79921"
+desabilitado = "#665C54"
+prompt = "#98971A"
+
+[roles.git]
+adicionado = "#B8BB26"
+removido = "#FB4934"
+modificado = "#FABD2F"
+renomeado = "#83A598"
+conflito = "#FE8019"
+ignorado = "#928374"
+
+[roles.diagnosticos]
+erro = "#FB4934"
+aviso = "#FABD2F"
+informacao = "#83A598"
+sugestao = "#8EC07C"
+
+# A API Rust usa os papéis v1 quando há um equivalente para o nome anterior.
+[role_aliases.ui]
+background = "base.fundo"
+foreground = "base.texto"
+surface = "base.superficie"
+overlay = "base.superficie2"
+selection = "base.selecao"
+border = "base.linha"
+muted = "base.apagado"
+primary_action = "semantica.acento"
+focus = "interacao.foco"
+cursor = "interacao.cursor"
+brand_accent = "matizes.laranja"
+success = "semantica.sucesso"
+warning = "semantica.aviso"
+error = "semantica.erro"
+info = "semantica.informacao"
+
+[role_aliases.syntax]
+variable = "sintaxe.variavel"
+operator = "sintaxe.operador"
+punctuation = "sintaxe.pontuacao"
+keyword = "sintaxe.palavra_chave"
+string = "sintaxe.string"
+number = "sintaxe.numero"
+type = "sintaxe.tipo"
+function = "sintaxe.funcao"
+comment = "sintaxe.comentario"
