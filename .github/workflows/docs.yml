@@ -1,0 +1,77 @@
+name: Docs
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    name: Documentation
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: rustup toolchain install stable --profile minimal
+      - run: python3 -m pip install -r docs/requirements.txt
+      - run: bash docs/build.sh "${RUNNER_TEMP}/rats-theme-docs"
+
+  publish:
+    if: github.event_name != 'pull_request' && (github.ref_name == 'develop' || github.ref_name == 'main')
+    needs: documentation
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: develop
+          path: development
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: stable
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: rustup toolchain install stable --profile minimal
+      - run: python3 -m pip install -r development/docs/requirements.txt
+      - name: Build development and stable documentation
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          (cd development && bash docs/build.sh "$RUNNER_TEMP/site/develop")
+          destination="develop"
+          if [ -f stable/docs/build.sh ]; then
+            version=$(cd stable && python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
+            destination="v$version"
+            (cd stable && python3 -m pip install -r docs/requirements.txt && bash docs/build.sh "$RUNNER_TEMP/site/$destination")
+          fi
+          printf '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>rats-theme</title><p><a href="./%s/">Documentação</a></p><p><a href="./develop/">Desenvolvimento</a></p></html>\n' "$destination" > "$RUNNER_TEMP/site/index.html"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+      - uses: actions/deploy-pages@v4
+        id: deployment

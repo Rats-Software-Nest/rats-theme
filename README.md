@@ -1,14 +1,17 @@
 # rats-theme
 
-Tema inicial rats Original com 26 cores, parser TOML, validação e integração com `Style` do Ratatui. As outras seis famílias têm prévias de interface opt-in. As variantes oficiais estão pendentes de aprovação.
+Tema padrão rats Original v1 com 60 papéis cromáticos, parser TOML, validação e integração com `Style` do Ratatui. As outras seis famílias têm prévias de interface opt-in. As variantes oficiais estão pendentes de aprovação.
+
+Use `Theme::original().role("markdown", "link")` para consultar os papéis oficiais. O contrato está em [rats-original-v1.toml](rats-original-v1.toml). O [guia de papéis cromáticos](docs/reference/roles.md) descreve as categorias e o uso das APIs existentes.
 
 ## Desenvolvimento
 
 Requer Rust 1.92 ou posterior. Em um checkout integrado, mantenha os repositórios irmãos no mesmo diretório.
 
 ```sh
-cargo test --locked
-cargo doc --locked --no-deps
+cargo test --locked --jobs 5
+python3 -m pip install -r docs/requirements.txt
+bash docs/build.sh target/docs
 ```
 
 ## Referências das prévias
