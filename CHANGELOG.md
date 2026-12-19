@@ -1,6 +1,6 @@
 # Histórico
 
-## Em desenvolvimento
+## 0.1.1
 
 - Adiciona os 60 papéis cromáticos do rats Original v1 e a consulta por categoria com `Theme::role`.
 - Aplica as cores v1 às consultas de interface e sintaxe com equivalentes oficiais. Mantém o TOML legado, as consultas de cores nomeadas e as prévias.
